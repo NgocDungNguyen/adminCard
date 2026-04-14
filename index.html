@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,22 +6,24 @@
 <title>Feature Manager</title>
 
 <style>
-body {
+
+body{
   font-family: Arial;
   background:#f5f5f5;
   padding:20px;
 }
 
 /* CONTAINER */
-.container {
-  width: 750px;
+
+.container{
+  width:750px;
   margin:auto;
   background:#fff;
   border-radius:8px;
   box-shadow:0 2px 6px rgba(0,0,0,0.1);
 }
 
-.header {
+.header{
   display:flex;
   justify-content:space-between;
   padding:15px 20px;
@@ -28,7 +31,7 @@ body {
   color:#666;
 }
 
-.row {
+.row{
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -36,14 +39,15 @@ body {
   border-top:1px solid #eee;
 }
 
-.actions {
+.actions{
   display:flex;
   gap:10px;
   align-items:center;
 }
 
 /* BUTTON GROUP */
-.box {
+
+.box{
   display:flex;
   gap:8px;
   background:#fafafa;
@@ -51,50 +55,46 @@ body {
   border-radius:10px;
 }
 
-.box button {
+.box button{
   padding:6px 12px;
   border-radius:8px;
   cursor:pointer;
   border:1px solid transparent;
-  transition: all 0.2s ease;
+  transition:all .2s ease;
 }
 
-/* DEFAULT */
-.unlock {
-  background:#f3f3f3;
-}
+.unlock{background:#f3f3f3;}
 
-.locked {
+.locked{
   background:#f8d7da;
   color:#a94442;
 }
 
-/* HOVER */
-.unlock:hover {
+.unlock:hover{
   background:#fff;
   border:1px solid #bbb;
 }
 
-.locked:hover {
+.locked:hover{
   background:#f5c6cb;
 }
 
-/* ACTIVE */
-.active-unlock {
+.active-unlock{
   background:#fff !important;
   border:1.5px solid #333 !important;
-  box-shadow:0 1px 3px rgba(0,0,0,0.1);
+  box-shadow:0 1px 3px rgba(0,0,0,.1);
 }
 
-.active-locked {
+.active-locked{
   background:#f1b0b7 !important;
   border:1.5px solid #a94442 !important;
   color:#7a1f25;
-  box-shadow:0 1px 3px rgba(0,0,0,0.1);
+  box-shadow:0 1px 3px rgba(0,0,0,.1);
 }
 
 /* EDIT BUTTON */
-.edit-btn {
+
+.edit-btn{
   display:flex;
   align-items:center;
   gap:6px;
@@ -102,48 +102,114 @@ body {
   color:#2b5cff;
   padding:6px 10px;
   border-radius:8px;
-  cursor:pointer;
   border:none;
+  cursor:pointer;
 }
 
 /* MODAL */
-.modal {
+
+.modal{
   position:fixed;
   top:0;
   left:0;
   width:100%;
   height:100%;
-  background:rgba(0,0,0,0.4);
+  background:rgba(0,0,0,.4);
   display:none;
   align-items:center;
   justify-content:center;
 }
 
-.modal-content {
+.modal-content{
   background:#fff;
   padding:20px;
   border-radius:10px;
   width:420px;
 }
 
-.field {
-  margin-bottom:12px;
+/* HEADER WITH TOGGLE */
+
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
 }
 
-.field label {
+.toggle-inline{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+}
+
+/* FORM FIELDS */
+
+.field{
+  margin-bottom:14px;
+}
+
+.field label{
   display:block;
   font-size:13px;
-  margin-bottom:4px;
+  margin-bottom:6px;
 }
 
-.field input, .field textarea, .field select {
+.field input,
+.field textarea,
+.field select{
   width:100%;
   padding:6px;
   border-radius:6px;
   border:1px solid #ccc;
 }
 
-.save-btn {
+/* TOGGLE SWITCH */
+
+.switch{
+  position:relative;
+  display:inline-block;
+  width:42px;
+  height:22px;
+}
+
+.switch input{display:none;}
+
+.slider{
+  position:absolute;
+  cursor:pointer;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  background:#ccc;
+  transition:.3s;
+  border-radius:22px;
+}
+
+.slider:before{
+  position:absolute;
+  content:"";
+  height:16px;
+  width:16px;
+  left:3px;
+  bottom:3px;
+  background:white;
+  transition:.3s;
+  border-radius:50%;
+}
+
+input:checked + .slider{
+  background:#2b5cff;
+}
+
+input:checked + .slider:before{
+  transform:translateX(20px);
+}
+
+/* SAVE BUTTON */
+
+.save-btn{
   width:100%;
   background:#2b5cff;
   color:#fff;
@@ -152,59 +218,83 @@ body {
   border:none;
   cursor:pointer;
 }
+
 </style>
 </head>
 
 <body>
 
 <div class="container">
-  <div class="header">
-    <div>Feature</div>
-    <div>Actions</div>
-  </div>
 
-  <div id="list"></div>
+<div class="header">
+<div>Feature</div>
+<div>Actions</div>
 </div>
+
+<div id="list"></div>
+
+</div>
+
 
 <!-- MODAL -->
+
 <div class="modal" id="modal">
-  <div class="modal-content">
-    <h3>Edit Feature</h3>
 
-    <div class="field">
-      <label>Status</label>
-      <select id="status">
-        <option value="unlock">Enabled</option>
-        <option value="locked">Locked</option>
-      </select>
-    </div>
+<div class="modal-content">
 
-    <div class="field">
-      <label>Feature Name</label>
-      <input id="name">
-    </div>
+<div class="modal-header">
 
-    <div class="field">
-      <label>Tooltip Description</label>
-      <textarea id="desc"></textarea>
-    </div>
+<h3>Edit Feature</h3>
 
-    <div class="field">
-      <label>Static Image</label>
-      <input type="file" id="image">
-    </div>
+<div class="toggle-inline">
+<span>Apply to Advanced Page</span>
 
-    <div class="field">
-      <label>Vid/Gif</label>
-      <input type="file" id="media">
-    </div>
+<label class="switch">
+<input type="checkbox" id="advancedToggle">
+<span class="slider"></span>
+</label>
 
-    <button class="save-btn" onclick="save()">Save</button>
-  </div>
 </div>
 
+</div>
+
+<div class="field">
+<label>Status</label>
+<select id="status">
+<option value="unlock">Enabled</option>
+<option value="locked">Locked</option>
+</select>
+</div>
+
+<div class="field">
+<label>Feature Name</label>
+<input id="name">
+</div>
+
+<div class="field">
+<label>Tooltip Description</label>
+<textarea id="desc"></textarea>
+</div>
+
+<div class="field">
+<label>Static Image</label>
+<input type="file" id="image">
+</div>
+
+<div class="field">
+<label>Vid/Gif</label>
+<input type="file" id="media">
+</div>
+
+<button class="save-btn" onclick="save()">Save</button>
+
+</div>
+</div>
+
+
 <script>
-const defaultData = [
+
+const defaultData=[
 "Metafield Filter",
 "Collection Manual Sorting",
 "Variant filter (boost down out-stock variant)",
@@ -216,102 +306,135 @@ const defaultData = [
 "Multi filter source"
 ];
 
-let data = JSON.parse(localStorage.getItem("features")) || defaultData.map(f => ({
-  name: f,
-  status: "locked",
-  desc: "",
-  image: "",
-  media: ""
+let data=JSON.parse(localStorage.getItem("features"))||defaultData.map(f=>({
+name:f,
+status:"locked",
+desc:"",
+image:"",
+media:"",
+advanced:false
 }));
 
-let currentIndex = null;
+let currentIndex=null;
 
-/* RENDER */
-function render() {
-  const list = document.getElementById("list");
-  list.innerHTML = "";
 
-  data.forEach((item, i) => {
-    list.innerHTML += `
-      <div class="row">
-        <div>${item.name}</div>
+/* RENDER LIST */
 
-        <div class="actions">
-          <div class="box">
-            <button class="unlock ${item.status === 'unlock' ? 'active-unlock' : ''}" 
-              onclick="setStatus(${i}, 'unlock')">
-              Unlock
-            </button>
+function render(){
 
-            <button class="locked ${item.status === 'locked' ? 'active-locked' : ''}" 
-              onclick="setStatus(${i}, 'locked')">
-              Locked
-            </button>
-          </div>
+const list=document.getElementById("list");
+list.innerHTML="";
 
-          <button class="edit-btn" onclick="openEdit(${i})">
-            ✏️ Edit
-          </button>
-        </div>
-      </div>
-    `;
-  });
+data.forEach((item,i)=>{
+
+list.innerHTML+=`
+
+<div class="row">
+
+<div>${item.name}</div>
+
+<div class="actions">
+
+<div class="box">
+
+<button
+class="unlock ${item.status==="unlock"?"active-unlock":""}"
+onclick="setStatus(${i},'unlock')">
+Unlock
+</button>
+
+<button
+class="locked ${item.status==="locked"?"active-locked":""}"
+onclick="setStatus(${i},'locked')">
+Locked
+</button>
+
+</div>
+
+<button class="edit-btn" onclick="openEdit(${i})">
+✏️ Edit
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
 }
 
-/* STATUS CHANGE */
-function setStatus(i, status) {
-  data[i].status = status;
-  persist();
+
+/* STATUS */
+
+function setStatus(i,status){
+data[i].status=status;
+persist();
 }
+
 
 /* OPEN MODAL */
-function openEdit(i) {
-  currentIndex = i;
-  const item = data[i];
 
-  document.getElementById("status").value = item.status;
-  document.getElementById("name").value = item.name;
-  document.getElementById("desc").value = item.desc;
+function openEdit(i){
 
-  document.getElementById("modal").style.display = "flex";
+currentIndex=i;
+
+const item=data[i];
+
+document.getElementById("status").value=item.status;
+document.getElementById("name").value=item.name;
+document.getElementById("desc").value=item.desc;
+document.getElementById("advancedToggle").checked=item.advanced||false;
+
+document.getElementById("modal").style.display="flex";
+
 }
+
 
 /* SAVE */
-function save() {
-  const item = data[currentIndex];
 
-  item.status = document.getElementById("status").value;
-  item.name = document.getElementById("name").value;
-  item.desc = document.getElementById("desc").value;
+function save(){
 
-  const img = document.getElementById("image").files[0];
-  const media = document.getElementById("media").files[0];
+const item=data[currentIndex];
 
-  if (img) item.image = URL.createObjectURL(img);
-  if (media) item.media = URL.createObjectURL(media);
+item.status=document.getElementById("status").value;
+item.name=document.getElementById("name").value;
+item.desc=document.getElementById("desc").value;
+item.advanced=document.getElementById("advancedToggle").checked;
 
-  persist();
-  closeModal();
+const img=document.getElementById("image").files[0];
+const media=document.getElementById("media").files[0];
+
+if(img) item.image=URL.createObjectURL(img);
+if(media) item.media=URL.createObjectURL(media);
+
+persist();
+closeModal();
+
 }
 
-/* SAVE + RENDER */
-function persist() {
-  localStorage.setItem("features", JSON.stringify(data));
-  render();
+
+/* STORAGE */
+
+function persist(){
+localStorage.setItem("features",JSON.stringify(data));
+render();
 }
 
-/* CLOSE MODAL */
-function closeModal() {
-  document.getElementById("modal").style.display = "none";
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
 }
 
-/* CLICK OUTSIDE CLOSE */
-window.onclick = function(e) {
-  if (e.target.id === "modal") closeModal();
+window.onclick=function(e){
+if(e.target.id==="modal") closeModal();
 };
 
 render();
+
 </script>
 
 </body>
 </html>
+```
